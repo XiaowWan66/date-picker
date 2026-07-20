@@ -1,0 +1,326 @@
+:root {
+    --page-bg: #fff3ef;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-main: #4f3538;
+    --text-soft: #806469;
+    --accent: #c45462;
+    --accent-dark: #a83f4e;
+    --accent-soft: #fff0ee;
+    --border: #f2d2d1;
+    --shadow: 0 24px 70px rgba(118, 63, 68, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(255, 205, 199, 0.55), transparent 28%),
+        radial-gradient(circle at 90% 86%, rgba(246, 189, 192, 0.42), transparent 30%),
+        var(--page-bg);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.app-card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 34px 22px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.hero {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.hero h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.subtitle {
+    max-width: 360px;
+    margin: 14px auto 0;
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.options h2 {
+    margin: 0 0 15px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.option-list {
+    display: grid;
+    gap: 12px;
+}
+
+.date-option {
+    display: flex;
+    width: 100%;
+    min-height: 74px;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: #fffaf9;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.date-option:hover {
+    border-color: #e8aeb3;
+    background: #fff5f3;
+    box-shadow: 0 9px 22px rgba(157, 76, 85, 0.1);
+    transform: translateY(-2px);
+}
+
+.date-option:active {
+    transform: scale(0.985);
+}
+
+.date-option.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px rgba(196, 84, 98, 0.1);
+}
+
+.option-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    place-items: center;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 14px rgba(118, 63, 68, 0.08);
+    font-size: 23px;
+}
+
+.option-copy {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+}
+
+.option-copy strong {
+    font-size: 16px;
+}
+
+.option-copy small {
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.option-arrow {
+    color: var(--accent);
+    font-size: 21px;
+    transition: transform 180ms ease;
+}
+
+.date-option:hover .option-arrow {
+    transform: translateX(3px);
+}
+
+.surprise-option {
+    background: linear-gradient(135deg, #fff4ef, #fff0f3);
+}
+
+.result {
+    margin-top: 24px;
+    padding: 24px 20px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, var(--accent), #d16b75);
+    color: white;
+    text-align: center;
+    box-shadow: 0 16px 36px rgba(166, 61, 76, 0.23);
+    animation: result-in 320ms ease both;
+}
+
+.result-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 650;
+    opacity: 0.86;
+}
+
+.result h2 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.35;
+}
+
+.result > p:not(.result-label) {
+    margin: 12px auto 0;
+    max-width: 360px;
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: 0.94;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.again-button,
+.reset-button {
+    min-height: 43px;
+    padding: 10px 17px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 160ms ease, background 160ms ease;
+}
+
+.again-button {
+    border: 0;
+    background: white;
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+.reset-button {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: transparent;
+    color: white;
+}
+
+.again-button:active,
+.reset-button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(196, 84, 98, 0.3);
+    outline-offset: 3px;
+}
+
+.result button:focus-visible {
+    outline-color: rgba(255, 255, 255, 0.7);
+}
+
+footer {
+    margin-top: 22px;
+    color: #a18387;
+    font-size: 12px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+.decoration {
+    position: fixed;
+    z-index: -1;
+    color: rgba(196, 84, 98, 0.18);
+    font-family: Georgia, serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+.decoration-one {
+    top: 7%;
+    left: 7%;
+    font-size: 92px;
+    transform: rotate(-12deg);
+}
+
+.decoration-two {
+    right: 5%;
+    bottom: 5%;
+    font-size: 130px;
+    transform: rotate(16deg);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes result-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 12px;
+    }
+
+    .app-card {
+        padding: 27px 15px 18px;
+        border-radius: 24px;
+    }
+
+    .hero {
+        margin-bottom: 25px;
+    }
+
+    .date-option {
+        min-height: 70px;
+        padding: 11px 12px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .again-button,
+    .reset-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

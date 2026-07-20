@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff3ef">
+    <meta name="description" content="一个温暖的随机约会选择器">
+    <title>我们的约会选择器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="decoration decoration-one" aria-hidden="true">♡</div>
+    <div class="decoration decoration-two" aria-hidden="true">♡</div>
+
+    <main class="app-card">
+        <header class="hero">
+            <p class="eyebrow">💌 给我最喜欢的你</p>
+            <h1>今天，我们去哪里约会？</h1>
+            <p class="subtitle">不用纠结，选一种心情，让网页帮我们决定吧。</p>
+        </header>
+
+        <section class="options" aria-labelledby="options-title">
+            <h2 id="options-title">选择今天的约会类型</h2>
+
+            <div class="option-list">
+                <button type="button" class="date-option" data-category="food">
+                    <span class="option-icon" aria-hidden="true">🍜</span>
+                    <span class="option-copy">
+                        <strong>一起吃饭</strong>
+                        <small>好好吃饭，也好好聊天</small>
+                    </span>
+                    <span class="option-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="date-option" data-category="outdoor">
+                    <span class="option-icon" aria-hidden="true">🌳</span>
+                    <span class="option-copy">
+                        <strong>户外走走</strong>
+                        <small>晒晒太阳，看看晚风</small>
+                    </span>
+                    <span class="option-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="date-option" data-category="home">
+                    <span class="option-icon" aria-hidden="true">🏠</span>
+                    <span class="option-copy">
+                        <strong>温馨宅家</strong>
+                        <small>慢一点，也浪漫一点</small>
+                    </span>
+                    <span class="option-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="date-option surprise-option" data-category="surprise">
+                    <span class="option-icon" aria-hidden="true">🎁</span>
+                    <span class="option-copy">
+                        <strong>随机惊喜</strong>
+                        <small>把今天交给一点点运气</small>
+                    </span>
+                    <span class="option-arrow" aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="result" id="result" aria-live="polite" hidden>
+            <p class="result-label" id="result-label">✨ 今天的约会方案</p>
+            <h2 id="result-title"></h2>
+            <p id="result-description"></p>
+
+            <div class="result-actions">
+                <button type="button" class="again-button" id="again-button">换一个方案</button>
+                <button type="button" class="reset-button" id="reset-button">重新选择</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>愿每一次选择，都变成我们的好回忆 <span aria-hidden="true">♡</span></p>
+        </footer>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
